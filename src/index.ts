@@ -4,9 +4,13 @@ import { ManifestError } from './render/manifest';
 import { renderPackage, type RenderEnv } from './render/pipeline';
 import { createRenderCache } from './render/cache';
 import { prewarmChartWorkers } from './render/execute';
+import { prewarmTakumi } from './render/takumi';
 import { fontsDir } from './render/fonts';
+import { prunePackageCache } from './render/pkg';
 import type { ApiError } from './render/types';
 import * as templates from './templates';
+
+let prewarmStarted = false;
 
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = process.env.HOST ?? '127.0.0.1';
@@ -79,6 +83,13 @@ export function createServer(env: ServerEnv = {}) {
   });
 
   prewarmChartWorkers();
+  void prunePackageCache(workdirBase).catch(() => {});
+  if (!prewarmStarted) {
+    prewarmStarted = true;
+    void prewarmTakumi().catch((e) => {
+      console.warn('Takumi 预热失败（不影响服务）:', e instanceof Error ? e.message : e);
+    });
+  }
   return server;
 }
 

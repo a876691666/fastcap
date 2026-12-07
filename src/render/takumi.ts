@@ -6,7 +6,7 @@
  * 图表以 SVG data URI 注入为 <img>，由 Takumi 直接绘制，避免二次光栅化。
  */
 import { render, renderSvg } from 'takumi-js';
-import type { LoadedFont } from './fonts';
+import { loadFonts, type LoadedFont } from './fonts';
 
 export interface TakumiRenderOptions {
   width: number;
@@ -15,8 +15,18 @@ export interface TakumiRenderOptions {
   fonts: LoadedFont[];
 }
 
+const takumiFontCache = new WeakMap<LoadedFont[], ReturnType<typeof buildTakumiFonts>>();
+
 /** LoadedFont -> Takumi 字体描述（复用同一份 ArrayBuffer，Takumi 内部按字体缓存） */
 export function toTakumiFonts(fonts: LoadedFont[]) {
+  const hit = takumiFontCache.get(fonts);
+  if (hit) return hit;
+  const built = buildTakumiFonts(fonts);
+  takumiFontCache.set(fonts, built);
+  return built;
+}
+
+function buildTakumiFonts(fonts: LoadedFont[]) {
   const list = fonts.map((f) => ({
     name: f.name,
     data: f.data,
@@ -70,6 +80,15 @@ export function resizeSvgRoot(svg: string, width: number, height: number): strin
 
 export function svgDataUri(svg: string): string {
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+}
+
+/** 启动预热：加载默认字体并渲染一次小图，初始化 Takumi native/字体/glyph 缓存。 */
+export async function prewarmTakumi(): Promise<void> {
+  const fonts = await loadFonts({ fonts: [] } as never, '');
+  await renderHtmlToPng(
+    '<html><body style="margin:0;padding:0"><div style="display:flex;width:64px;height:64px;background:#fff;font-family:Noto Sans SC,Noto Sans;font-size:16px">预热</div></body></html>',
+    { width: 64, height: 64, fonts },
+  );
 }
 
 /** 把一张 SVG 按目标像素尺寸渲染成 PNG（用于 chart 模板独立出图） */

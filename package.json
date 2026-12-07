@@ -1,6 +1,6 @@
 {
   "name": "render-service",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "Takumi (Rust) + d3 image render service (Bun). Vue SSR + UnoCSS + Takumi native rendering.",

@@ -54,6 +54,41 @@ export function templatePath(id: string): string {
   return join(templatesDir(), id);
 }
 
+interface CachedTemplate {
+  signature: string;
+  files: { 'manifest.json': string; 'template.vue': string; 'render.js': string };
+  data: unknown;
+}
+
+/** 模板文件内容缓存：用 4 个文件的 size+mtime 做签名，避免每请求读盘/JSON.parse。 */
+const templateFileCache = new Map<string, CachedTemplate>();
+
+async function fileSignature(path: string): Promise<string> {
+  const st = await stat(path).catch(() => null);
+  return st ? `${st.size}:${st.mtimeMs}` : '0';
+}
+
+async function readTemplateDisk(dir: string): Promise<CachedTemplate> {
+  const paths = ['manifest.json', 'template.vue', 'render.js', 'data.json'].map((f) => join(dir, f));
+  const signature = (await Promise.all(paths.map(fileSignature))).join('|');
+  const cached = templateFileCache.get(dir);
+  if (cached && cached.signature === signature) return cached;
+
+  const read = async (f: string) => ((await exists(join(dir, f))) ? await Bun.file(join(dir, f)).text() : '');
+  const manifest = await read('manifest.json');
+  const template = await read('template.vue');
+  const render = await read('render.js');
+  const rawData = await read('data.json');
+  const data = rawData ? JSON.parse(rawData) : {};
+  const entry: CachedTemplate = {
+    signature,
+    files: { 'manifest.json': manifest, 'template.vue': template, 'render.js': render },
+    data,
+  };
+  templateFileCache.set(dir, entry);
+  return entry;
+}
+
 export async function listTemplates(): Promise<TemplateMeta[]> {
   const dir = templatesDir();
   await mkdir(dir, { recursive: true });
@@ -199,6 +234,7 @@ export async function updateTemplate(
   }
   // 保存前自动快照当前状态（版本管理，可回滚）
   await snapshotVersion(id);
+  templateFileCache.delete(dir);
 
   // 模板类型在创建时固定：更新时以磁盘上的 kind 为准，忽略传入的修改
   let fixedKind: TemplateKind = 'vue';
@@ -346,7 +382,10 @@ export async function renameTemplate(id: string, newId: string): Promise<string>
     throw new TemplateConflictError(`模板 ID 已存在: ${next}`);
   }
   await rename(from, to);
+  templateFileCache.delete(from);
+  templateFileCache.delete(to);
   await rewriteChartRefs(id, next);
+  templateFileCache.clear();
   return next;
 }
 
@@ -375,6 +414,7 @@ export async function deleteTemplate(id: string): Promise<void> {
     throw new TemplateError(`模板不存在: ${id}`);
   }
   await rm(dir, { recursive: true, force: true });
+  templateFileCache.delete(dir);
 }
 
 /** 读取模板目录内的指定文件（不存在返回空串） */
@@ -389,21 +429,18 @@ function makeChartResolver(env: RenderEnv): ChartResolver {
     if (!(await exists(join(dir, 'manifest.json')))) {
       throw new Error(`引用的图表模板不存在: ${chartId}`);
     }
-    const manifestJson = await readFileIn(dir, 'manifest.json');
+    const cached = await readTemplateDisk(dir);
     let manifest: { kind?: string } = {};
-    try { manifest = JSON.parse(manifestJson || '{}'); } catch {}
+    try { manifest = JSON.parse(cached.files['manifest.json'] || '{}'); } catch {}
     if (manifest.kind !== 'chart') {
       throw new Error(`模板 ${chartId} 不是图表模板（kind 需为 chart）`);
     }
     const files: Record<string, string> = {
-      'manifest.json': manifestJson,
-      'render.js': await readFileIn(dir, 'render.js'),
+      'manifest.json': cached.files['manifest.json'],
+      'render.js': cached.files['render.js'],
     };
-    const reqData =
-      data !== undefined && data !== null
-        ? data
-        : (await exists(join(dir, 'data.json'))) ? JSON.parse(await readFileIn(dir, 'data.json')) : {};
-    const img = await renderChartImage(files, reqData, env, size);
+    const reqData = data !== undefined && data !== null ? data : cached.data;
+    const img = await renderChartImage(files, reqData, env, size, { injectOnly: true });
     return { dataUri: img.dataUri, width: img.width, height: img.height };
   };
 }
@@ -426,13 +463,9 @@ export async function renderTemplate(
     throw new TemplateError(`模板不存在: ${id}`);
   }
 
-  // 磁盘文件为底，允许调用端覆盖（编辑器预览：传未保存的当前内容）
-  const disk: Record<string, string> = {
-    'manifest.json': await readFileIn(dir, 'manifest.json'),
-    'template.vue': await readFileIn(dir, 'template.vue'),
-    'render.js': await readFileIn(dir, 'render.js'),
-  };
-  const files: Record<string, string> = { ...disk };
+  // 磁盘文件为底（带 size+mtime 缓存），允许调用端覆盖（编辑器预览：传未保存的当前内容）
+  const cached = await readTemplateDisk(dir);
+  const files: Record<string, string> = { ...cached.files };
   if (overrideFiles) {
     for (const [k, v] of Object.entries(overrideFiles)) {
       if (typeof v === 'string' && ['manifest.json', 'template.vue', 'render.js'].includes(k)) files[k] = v;
@@ -445,10 +478,7 @@ export async function renderTemplate(
   const kind: TemplateKind = meta.kind === 'chart' ? 'chart' : 'vue';
 
   // data 缺省用模板默认数据
-  const defaultData = (await exists(join(dir, 'data.json')))
-    ? JSON.parse(await readFileIn(dir, 'data.json'))
-    : {};
-  const reqData = data !== undefined && data !== null ? data : defaultData;
+  const reqData = data !== undefined && data !== null ? data : cached.data;
 
   if (kind === 'chart') {
     const chartFiles: Record<string, string> = {

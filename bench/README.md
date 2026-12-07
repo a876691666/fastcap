@@ -144,16 +144,16 @@ bun make-compare-images.ts
 
 | 模板 | 生产 p50（v0.3.0 Takumi） | bench 适配器 p50 | 生产尺寸 | 适配器尺寸 | meanAbs | 判定 |
 |---|---:|---:|---|---|---:|---|
-| `0adb4320`（/m 任务列表） | 17.5ms | 10.5ms | 120×169 | 120×169 | 0 | ✅ |
-| `ojita-depth`（盘口深度图） | 36.3ms | 30.2ms | 1120×1020 | 1120×1020 | 0 | ✅ |
-| `lp-histogram`（直方图） | 28.9ms | 24.3ms | 1280×476 | 1280×476 | 0 | ✅ |
-| `lp-histogram-panel`（面板 + Chart） | 53.8ms | 23.8ms | 672×340 | 672×340 | 0 | ✅ |
-| `dump-table`（1360 宽表） | 124.8ms | 122.7ms | 1360×1216 | 1360×1216 | 0 | ✅ |
+| `0adb4320`（/m 任务列表） | 11.2ms | 10.8ms | 120×169 | 120×169 | 0 | ✅ |
+| `ojita-depth`（盘口深度图） | 29.1ms | 27.8ms | 1120×1020 | 1120×1020 | 0 | ✅ |
+| `lp-histogram`（直方图） | 23.8ms | 25.0ms | 1280×476 | 1280×476 | 0 | ✅ |
+| `lp-histogram-panel`（面板 + Chart） | 23.7ms | 24.1ms | 672×340 | 672×340 | 0 | ✅ |
+| `dump-table`（1360 宽表） | 118.1ms | 115.9ms | 1360×1216 | 1360×1216 | 0 | ✅ |
 
-- **v0.3.0 起生产默认就是 Takumi**；上表“生产”走完整模板 API/包落盘/字体加载，“bench 适配器”只做 HTML/SVG 准备，差异是 API/IO 开销。
+- **v0.3.0+ 生产默认就是 Takumi**；v0.3.1 通过 Chart 注入跳过 PNG、内容寻址包目录、模板/字体缓存，生产已基本追平 bench 适配器。
 - 迁移前（Satori + resvg）的历史对比见 v0.2.3 的 `RESULTS-real-templates.md` / `docs/07-performance-research.md`：chart 1.3–2.2s vs Takumi 20–30ms。
 - 生产与适配器现在**尺寸/像素完全一致**（meanAbs 0）；Vue 模板相对 Satori 的高度差 0.2–5.3% 已固化进 golden 基线。
-- chart 的生产 p50 已降到 **17–54ms**；`dump-table` 仍 ~125ms，主要是 36 行宽表的布局/渲染。生产比 bench 适配器多 6–30ms，是模板 API/包落盘/字体加载开销，可继续用内容寻址包目录优化。
+- chart 的生产 p50 已降到 **11–29ms**；`dump-table` 仍 ~118ms，主要是 36 行宽表的布局/渲染。
 
 详细数据：[RESULTS-real-templates.md](./RESULTS-real-templates.md) / [RESULTS-real-templates.json](./RESULTS-real-templates.json)。
 
@@ -222,7 +222,7 @@ Vue 模板在 SSR 侧只做三件事：`vueTemplateToHtml`（Vue SSR）、`inlin
 4. **Satori 版本**：0.29 → 0.64.3 在 chart 场景差异不大（受 resvg 主导），在 card 场景略有波动；真正收益需要配合字体/渲染器优化。
 5. **sharp**：最终 PNG 换 sharp 可减少一部分内存增长（chart：+342 → +215MB），但图表 resvg 仍泄漏；适合作为过渡补丁，不是根治。
 6. **小图**：Takumi 仍最快，但固定开销使优势收窄——64×64 **2.2ms vs 3.0ms（1.4x）**、200×120 **2.7 vs 5.6ms（2.1x）**、480×270 **7.2 vs 18.9ms（2.6x）**；sharp 在小图反而更慢。
-7. **真实模板**：v0.3.0 已迁移 Takumi，生产 chart **17–54ms**、`dump-table` **125ms**；迁移前 Satori+resvg 为 1.3–2.2s（历史对比见 v0.2.3）。
+7. **真实模板**：v0.3.1 生产 chart **11–29ms**、`dump-table` **118ms**；迁移前 Satori+resvg 为 1.3–2.2s（历史对比见 v0.2.3）。
 
 ## 注意事项
 

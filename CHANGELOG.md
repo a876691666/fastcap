@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.3.1 (2026-12-07)
+
+### Performance
+
+- **`<Chart>` 注入跳过 PNG 渲染**：`renderChartImage(..., { injectOnly: true })` 只生成 SVG/dataUri；
+  `lp-histogram-panel` 生产 p50 53.8ms → **23.7ms**。
+- **内容寻址包目录**：`loadPackage` 按 md5(files) 复用 `pkgs/<hash>/`，不再每请求写临时包；
+  同时让 worker 的 `import()` 路径稳定，命中 ESM 模块缓存。
+- **模板文件缓存**：按 4 个文件的 size+mtime 缓存 manifest/template/render/data，省每请求读盘和 JSON.parse。
+- **字体缓存**：默认字体目录扫描、`LoadedFont[]`、Takumi 字体描述按签名/WeakMap 复用。
+- **启动预热**：`createServer` 启动后预渲染一次 64×64 CJK 小图，初始化 Takumi native/font/glyph 缓存。
+- 启动时按数量清理 `.render-cache/pkgs/`（`RENDER_PKG_CACHE_MAX`，默认 256）。
+
+### Results（真实模板生产 p50）
+
+| 模板 | v0.3.0 | v0.3.1 |
+|---|---:|---:|
+| `0adb4320` | 17.5ms | **11.2ms** |
+| `ojita-depth` | 36.3ms | **29.1ms** |
+| `lp-histogram` | 28.9ms | **23.8ms** |
+| `lp-histogram-panel` | 53.8ms | **23.7ms** |
+| `dump-table` | 124.8ms | **118.1ms** |
+
+效果与 bench Takumi 适配器保持一致（尺寸/像素 meanAbs 0）。
+
 ## v0.3.0 (2026-12-07)
 
 ### Changed

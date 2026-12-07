@@ -46,6 +46,7 @@ export async function renderChartImage(
   data: unknown,
   env: RenderEnv,
   size?: { width?: number; height?: number },
+  opts: { injectOnly?: boolean } = {},
 ): Promise<ChartImage> {
   const pkg = await loadPackage(files, env.workdirBase);
   try {
@@ -78,7 +79,8 @@ export async function renderChartImage(
     const logicalSvg = resizeSvgRoot(svg, width, height);
     const dataUri = svgDataUri(logicalSvg);
 
-    if (manifest.format === 'svg') {
+    if (manifest.format === 'svg' || opts.injectOnly) {
+      // <Chart> 注入只需要 SVG/dataUri；跳过 loadFonts + PNG 渲染
       return { dataUri, svg, width, height, buffer: Buffer.from(logicalSvg), contentType: 'image/svg+xml; charset=utf-8' };
     }
 

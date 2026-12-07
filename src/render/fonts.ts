@@ -1,5 +1,5 @@
 import { basename, join } from 'node:path';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import type { Manifest } from './types';
 
 export interface LoadedFont {
@@ -11,8 +11,14 @@ export interface LoadedFont {
 
 /** 按文件路径缓存已读取的字体二进制，避免每请求重复读盘 */
 const fontCache = new Map<string, ArrayBuffer>();
-/** 按 base64 内容缓存 data 字体（同一字体重用同一 ArrayBuffer，Satori 内部 WeakMap 才能命中） */
+/** 按 base64 内容缓存 data 字体（同一字体重用同一 ArrayBuffer） */
 const fontDataCache = new Map<string, ArrayBuffer>();
+/** 默认字体目录扫描缓存（目录 mtime 变化才重扫） */
+let localFilesCache: { dir: string; mtimeMs: number; files: string[] } | null = null;
+/** 默认字体 LoadedFont[] 缓存，避免每次渲染重新拼数组 */
+let defaultFontsCache: { signature: string; fonts: LoadedFont[] } | null = null;
+/** manifest.fonts -> LoadedFont[]（包内容寻址，root 相同即字体相同） */
+const manifestFontsCache = new Map<string, LoadedFont[]>();
 
 /**
  * 本地字体目录：RENDER_FONTS_DIR 优先，否则用项目内 `fonts/`（随仓库分发，本地化调用）。
@@ -67,7 +73,14 @@ export function parseFontFile(file: string): { family: string; weight: number; s
 export function localFontFiles(): string[] {
   const dir = fontsDir();
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f) => FONT_EXT.test(f)).map((f) => join(dir, f));
+  let mtimeMs = 0;
+  try { mtimeMs = statSync(dir).mtimeMs; } catch {}
+  if (localFilesCache && localFilesCache.dir === dir && localFilesCache.mtimeMs === mtimeMs) {
+    return localFilesCache.files;
+  }
+  const files = readdirSync(dir).filter((f) => FONT_EXT.test(f)).map((f) => join(dir, f));
+  localFilesCache = { dir, mtimeMs, files };
+  return files;
 }
 
 /**
@@ -77,7 +90,10 @@ export function localFontFiles(): string[] {
 export async function loadFonts(manifest: Manifest, packageRoot: string): Promise<LoadedFont[]> {
   const fonts = manifest.fonts;
   if (fonts && fonts.length > 0) {
-    return Promise.all(
+    const key = `${packageRoot}\u0000${JSON.stringify(fonts)}`;
+    const hit = manifestFontsCache.get(key);
+    if (hit) return hit;
+    const loaded = await Promise.all(
       fonts.map(async (f): Promise<LoadedFont> => {
         let data: ArrayBuffer;
         if (f.data) {
@@ -90,12 +106,24 @@ export async function loadFonts(manifest: Manifest, packageRoot: string): Promis
         return { name: f.family, data, weight: f.weight ?? 400, style: f.style ?? 'normal' };
       }),
     );
+    manifestFontsCache.set(key, loaded);
+    if (manifestFontsCache.size > 64) {
+      const first = manifestFontsCache.keys().next().value;
+      if (first) manifestFontsCache.delete(first);
+    }
+    return loaded;
   }
   return loadDefaultFonts();
 }
 
 async function loadDefaultFonts(): Promise<LoadedFont[]> {
   const files = localFontFiles();
+  const signature = files
+    .map((p) => {
+      try { const st = statSync(p); return `${p}:${st.size}:${st.mtimeMs}`; } catch { return p; }
+    })
+    .join('|');
+  if (defaultFontsCache && defaultFontsCache.signature === signature) return defaultFontsCache.fonts;
   if (files.length === 0) {
     throw new Error(
       `未找到本地字体：请运行 \`bun run fetch-fonts\` 下载标准字体，` +
@@ -107,6 +135,7 @@ async function loadDefaultFonts(): Promise<LoadedFont[]> {
     const { family, weight, style } = parseFontFile(path);
     loaded.push({ name: family, data: await readFontFile(path), weight, style });
   }
+  defaultFontsCache = { signature, fonts: loaded };
   return loaded;
 }
 

@@ -1,6 +1,6 @@
 # Real Templates: fastcap vs Takumi
 
-- 日期：2026-12-07T14:34:03.066Z
+- 日期：2026-12-07T14:48:55.633Z
 - 环境：Bun 1.4.5 · darwin/x64 · Intel(R) Core(TM) i9-9980HK CPU @ 2.40GHz · 16 核
 - 每项：cold 1 + warm 5 + soak 5
 - 模板：eve-mission-rust `render-templates/`（0adb4320 / ojita-depth / lp-histogram / lp-histogram-panel / dump-table）
@@ -10,16 +10,16 @@
 
 | 模板 | 引擎 | cold ms | p50 ms | p95 ms | PNG KB | 尺寸 | RSS 峰值Δ MB |
 |---|---|---:|---:|---:|---:|---|---:|
-| 0adb4320 | current | 456.9 | 17.5 | 20.5 | 7 | 120×169 | +96 |
-| 0adb4320 | takumi | 275.6 | 10.5 | 13.6 | 7 | 120×169 | +50.8 |
-| ojita-depth | current | 510 | 36.3 | 40.4 | 99 | 1120×1020 | +97.6 |
-| ojita-depth | takumi | 397 | 30.2 | 33 | 99 | 1120×1020 | +71.5 |
-| lp-histogram | current | 490.2 | 28.9 | 34 | 86 | 1280×476 | +105.3 |
-| lp-histogram | takumi | 414.5 | 24.3 | 28.2 | 86 | 1280×476 | +70.3 |
-| lp-histogram-panel | current | 645.6 | 53.8 | 55 | 46 | 672×340 | +113 |
-| lp-histogram-panel | takumi | 472.7 | 23.8 | 28.1 | 46 | 672×340 | +86.7 |
-| dump-table | current | 471.3 | 124.8 | 137.7 | 93 | 1360×1216 | +102.6 |
-| dump-table | takumi | 406.7 | 122.7 | 127.2 | 93 | 1360×1216 | +79.5 |
+| 0adb4320 | current | 488.9 | 11.2 | 19.8 | 7 | 120×169 | +90.5 |
+| 0adb4320 | takumi | 283 | 10.8 | 15.9 | 7 | 120×169 | +50.8 |
+| ojita-depth | current | 492.4 | 29.1 | 32.1 | 99 | 1120×1020 | +97.3 |
+| ojita-depth | takumi | 404.3 | 27.8 | 28.7 | 99 | 1120×1020 | +72.2 |
+| lp-histogram | current | 482.4 | 23.8 | 27.8 | 86 | 1280×476 | +101.9 |
+| lp-histogram | takumi | 401.2 | 25 | 30.6 | 86 | 1280×476 | +68.7 |
+| lp-histogram-panel | current | 574 | 23.7 | 30.9 | 46 | 672×340 | +111 |
+| lp-histogram-panel | takumi | 470.7 | 24.1 | 28.9 | 46 | 672×340 | +87.7 |
+| dump-table | current | 482.2 | 118.1 | 130.9 | 93 | 1360×1216 | +99.8 |
+| dump-table | takumi | 384.7 | 115.9 | 125.1 | 93 | 1360×1216 | +72.4 |
 
 ## 效果（Takumi vs 当前管线）
 

@@ -174,7 +174,8 @@ POST /render
 |---|---|---|
 | `PORT` | `8787` | 监听端口 |
 | `HOST` | `127.0.0.1` | 监听地址 |
-| `RENDER_WORKDIR` | `./.render-cache` | 代码包临时落盘目录 |
+| `RENDER_WORKDIR` | `./.render-cache` | 代码包/结果缓存根目录 |
+| `RENDER_PKG_CACHE_MAX` | `256` | 内容寻址包目录保留数量（启动时清理） |
 | `RENDER_TIMEOUT_MS` | `10000` | `render.js` 执行超时（超时终止并重建 worker） |
 | `RENDER_MAX_BODY` | `20971520`（20MB） | 请求体上限 |
 | `RENDER_FONTS_DIR` | 空 | 字体目录（缺省用项目 `fonts/`；加载 `*.ttf/otf/ttc`，不扫描系统字体） |
