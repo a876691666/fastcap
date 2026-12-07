@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "kind": "vue",
+  "name": "砸单比例表",
+  "width": 1360,
+  "height": 0,
+  "format": "png",
+  "dpr": 2,
+  "template": "template.vue",
+  "api": "GET /lp/matrix?corp={corp_id}&sort=dump_ratio&order=desc  → 取响应体作为本模板的 data"
+}

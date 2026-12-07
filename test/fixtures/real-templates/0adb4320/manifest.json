@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "width": 120,
+  "height": 0,
+  "format": "png",
+  "dpr": 2,
+  "template": "template.vue",
+  "entry": "render.js",
+  "name": "1"
+}

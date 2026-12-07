@@ -96,6 +96,6 @@ RENDER_SERVICE_URL=http://render-service:8787   # 或 http://127.0.0.1:8787
 
 发版：
 ```bash
-git tag v0.2.0 && git push origin v0.2.0   # 触发 Release workflow
+git tag v0.2.3 && git push origin v0.2.3   # 触发 Release workflow
 ```
 

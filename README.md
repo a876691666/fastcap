@@ -118,7 +118,9 @@ render-service/
 ## 测试
 
 ```bash
-bun run test                     # 全量：smoke/html/unocss/integration/http/contract/vue/templates/cache
+bun run test                     # 全量：smoke/html/unocss/integration/http/contract/vue/templates/real-templates/cache
+bun test/real-templates.ts       # 真实模板（eve-mission-rust 5 个）多样性回归
+bun test/golden.ts               # 真实模板视觉基线（按平台）
 bun test/vl.ts                   # vl 图表（需 RENDER_FONTS_DIR 字体）
 ```
 
@@ -160,6 +162,10 @@ curl -X POST http://127.0.0.1:8787/api/templates/<id>/render \
 | [03-observable-top-100-charts](docs/03-observable-top-100-charts.md) | ObservableHQ 最热 100 图表 |
 | [04-service-api](docs/04-service-api.md) | 服务化 API（含模板 API） |
 | [05-contract](docs/05-contract.md) | HTTP 契约唯一权威（含 Vue 模板/模板 API） |
+| [07-performance-research](docs/07-performance-research.md) | 技术栈调研与性能优化建议（版本对比、实测基线、P0/P1/P2 方案） |
+| [08-memory-management](docs/08-memory-management.md) | 内存管理方案（渲染池、回收、容量公式、监控） |
+| [09-font-loading](docs/09-font-loading.md) | 字体加载优化（按需选择、运行时子集化、缓存） |
+| [benchmark](bench/README.md) | 渲染性能对比基准（current / satori / subset / Takumi） |
 
 ## 已知限制
 

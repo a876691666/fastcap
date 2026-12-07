@@ -1,0 +1,734 @@
+{
+  "region_id": 10000002,
+  "corp_id": 1000035,
+  "faction_id": 500001,
+  "total": 36,
+  "count": 36,
+  "dump_max": 1259.32,
+  "dump_min": 400,
+  "tax": 3.5,
+  "acq": 400,
+  "acq_on": true,
+  "offers": [
+    {
+      "offer_id": 4321,
+      "name_zh": "加达里海军隐形装置",
+      "name_en": "Caldari Navy Cloaking Device",
+      "type_id": 15791,
+      "is_blueprint": true,
+      "quantity": 5,
+      "lp_cost": 36000,
+      "isk_cost": 14400000,
+      "product_quantity": 5,
+      "dump_lp": 338400,
+      "dump_isk": 385150249.34000003,
+      "dump": {
+        "product_price": 35270000,
+        "material_cost": 110442313.9,
+        "material_cost_best": 104992123.9,
+        "profit": 45335436.1,
+        "ratio": 1259.32
+      }
+    },
+    {
+      "offer_id": 3603,
+      "name_zh": "加达里海军雷神重型攻击导弹",
+      "name_en": "Caldari Navy Mjolnir Heavy Assault Missile",
+      "type_id": 27419,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 932947.7999999999,
+      "dump_isk": 579260851.65,
+      "dump": {
+        "product_price": 1231,
+        "material_cost": 745000,
+        "material_cost_best": 745000,
+        "profit": 2194575,
+        "ratio": 731.52
+      }
+    },
+    {
+      "offer_id": 3595,
+      "name_zh": "加达里海军鞭挞重型导弹",
+      "name_en": "Caldari Navy Scourge Heavy Missile",
+      "type_id": 27441,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 1341691.2,
+      "dump_isk": 640250022.9165,
+      "dump": {
+        "product_price": 1003,
+        "material_cost": 319400,
+        "material_cost_best": 319400,
+        "profit": 1520075,
+        "ratio": 506.69
+      }
+    },
+    {
+      "offer_id": 3601,
+      "name_zh": "加达里海军鞭挞火箭",
+      "name_en": "Caldari Navy Scourge Rocket",
+      "type_id": 27333,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 1850,
+      "isk_cost": 1850000,
+      "product_quantity": 5000,
+      "dump_lp": 150520.07,
+      "dump_isk": 64146708.41699998,
+      "dump": {
+        "product_price": 570,
+        "material_cost": 26950,
+        "material_cost_best": 26950,
+        "profit": 873300,
+        "ratio": 472.05
+      }
+    },
+    {
+      "offer_id": 3602,
+      "name_zh": "加达里海军雷神重型导弹",
+      "name_en": "Caldari Navy Mjolnir Heavy Missile",
+      "type_id": 27435,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 713118,
+      "dump_isk": 333791066.3965,
+      "dump": {
+        "product_price": 999.4,
+        "material_cost": 416900,
+        "material_cost_best": 416900,
+        "profit": 1405205,
+        "ratio": 468.4
+      }
+    },
+    {
+      "offer_id": 3433,
+      "name_zh": "视觉滤镜—基础级",
+      "name_en": "Ocular Filter - Basic",
+      "type_id": 9899,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 5250,
+      "isk_cost": 5250000,
+      "product_quantity": 1,
+      "dump_lp": 10500,
+      "dump_isk": 4777880,
+      "dump": {
+        "product_price": 7916000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 2388940,
+        "ratio": 455.04
+      }
+    },
+    {
+      "offer_id": 3588,
+      "name_zh": "加达里海军雷神巡航导弹",
+      "name_en": "Caldari Navy Mjolnir Cruise Missile",
+      "type_id": 27377,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 4200,
+      "isk_cost": 4200000,
+      "product_quantity": 5000,
+      "dump_lp": 695319.24,
+      "dump_isk": 308811304.28999996,
+      "dump": {
+        "product_price": 1555,
+        "material_cost": 1399500,
+        "material_cost_best": 1399500,
+        "profit": 1903375,
+        "ratio": 453.18
+      }
+    },
+    {
+      "offer_id": 3589,
+      "name_zh": "加达里海军星爆火箭",
+      "name_en": "Caldari Navy Nova Rocket",
+      "type_id": 27327,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 1850,
+      "isk_cost": 1850000,
+      "product_quantity": 5000,
+      "dump_lp": 507193.0399999999,
+      "dump_isk": 224153533.145,
+      "dump": {
+        "product_price": 569.2,
+        "material_cost": 58650,
+        "material_cost_best": 58650,
+        "profit": 837740,
+        "ratio": 452.83
+      }
+    },
+    {
+      "offer_id": 3566,
+      "name_zh": "加达里海军炼狱巡航导弹",
+      "name_en": "Caldari Navy Inferno Cruise Missile",
+      "type_id": 27423,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 4200,
+      "isk_cost": 4200000,
+      "product_quantity": 5000,
+      "dump_lp": 257008.08,
+      "dump_isk": 116123421.28999999,
+      "dump": {
+        "product_price": 1460,
+        "material_cost": 944500,
+        "material_cost_best": 944500,
+        "profit": 1900000.0,
+        "ratio": 452.38
+      }
+    },
+    {
+      "offer_id": 3571,
+      "name_zh": "加达里海军星爆重型攻击导弹",
+      "name_en": "Caldari Navy Nova Heavy Assault Missile",
+      "type_id": 27401,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 1391885.4,
+      "dump_isk": 620297488.6539999,
+      "dump": {
+        "product_price": 960.1,
+        "material_cost": 280000,
+        "material_cost_best": 280000,
+        "profit": 1352482.5,
+        "ratio": 450.83
+      }
+    },
+    {
+      "offer_id": 3564,
+      "name_zh": "加达里海军星爆鱼雷",
+      "name_en": "Caldari Navy Nova Torpedo",
+      "type_id": 27359,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 5500,
+      "isk_cost": 5500000,
+      "product_quantity": 5000,
+      "dump_lp": 889000.2000000001,
+      "dump_isk": 366532747.67199993,
+      "dump": {
+        "product_price": 2000,
+        "material_cost": 1683570,
+        "material_cost_best": 1682500,
+        "profit": 2466430,
+        "ratio": 448.44
+      }
+    },
+    {
+      "offer_id": 4330,
+      "name_zh": "重型导弹专业研究",
+      "name_en": "Heavy Missile Specialization",
+      "type_id": 20211,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 3000,
+      "isk_cost": 0,
+      "product_quantity": 1,
+      "dump_lp": 27000,
+      "dump_isk": 12054780,
+      "dump": {
+        "product_price": 1388000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 1339420,
+        "ratio": 446.47
+      }
+    },
+    {
+      "offer_id": 3567,
+      "name_zh": "加达里海军星爆巡航导弹",
+      "name_en": "Caldari Navy Nova Cruise Missile",
+      "type_id": 27429,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 4200,
+      "isk_cost": 4200000,
+      "product_quantity": 5000,
+      "dump_lp": 7639.8,
+      "dump_isk": 3410461.29,
+      "dump": {
+        "product_price": 1450,
+        "material_cost": 921340,
+        "material_cost_best": 840500,
+        "profit": 1874910,
+        "ratio": 446.41
+      }
+    },
+    {
+      "offer_id": 4241,
+      "name_zh": "天赋植体 随从 电容管理 EM-803",
+      "name_en": "Inherent Implants 'Squire' Capacitor Management EM-803",
+      "type_id": 13259,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 10875,
+      "isk_cost": 10875000,
+      "product_quantity": 1,
+      "dump_lp": 609000,
+      "dump_isk": 263167000,
+      "dump": {
+        "product_price": 16220000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 4777300,
+        "ratio": 439.29
+      }
+    },
+    {
+      "offer_id": 3422,
+      "name_zh": "初级神经增效体—加强版",
+      "name_en": "Limited Neural Boost - Beta",
+      "type_id": 14296,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 2500,
+      "isk_cost": 2500000,
+      "product_quantity": 1,
+      "dump_lp": 615000,
+      "dump_isk": 267342925,
+      "dump": {
+        "product_price": 3723000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 1092695,
+        "ratio": 437.08
+      }
+    },
+    {
+      "offer_id": 3610,
+      "name_zh": "加达里海军炼狱重型导弹",
+      "name_en": "Caldari Navy Inferno Heavy Missile",
+      "type_id": 27447,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 218224.80000000002,
+      "dump_isk": 91994011.76,
+      "dump": {
+        "product_price": 966,
+        "material_cost": 349850,
+        "material_cost_best": 349850,
+        "profit": 1311100,
+        "ratio": 437.03
+      }
+    },
+    {
+      "offer_id": 4110,
+      "name_zh": "埃菲尔公司 神枪手 外科打击 SS-905",
+      "name_en": "Eifyr and Co. 'Gunslinger' Surgical Strike SS-905",
+      "type_id": 19687,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 79375,
+      "isk_cost": 79375000,
+      "product_quantity": 1,
+      "dump_lp": 2222500,
+      "dump_isk": 942507000,
+      "dump": {
+        "product_price": 118200000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 34688000,
+        "ratio": 437.01
+      }
+    },
+    {
+      "offer_id": 3583,
+      "name_zh": "加达里海军鞭挞鱼雷",
+      "name_en": "Caldari Navy Scourge Torpedo",
+      "type_id": 27345,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 5500,
+      "isk_cost": 5500000,
+      "product_quantity": 5000,
+      "dump_lp": 160509.8,
+      "dump_isk": 69060402.30999999,
+      "dump": {
+        "product_price": 1908,
+        "material_cost": 1327500,
+        "material_cost_best": 1327500,
+        "profit": 2378600,
+        "ratio": 432.47
+      }
+    },
+    {
+      "offer_id": 4108,
+      "name_zh": "埃菲尔公司 神枪手 外科打击 SS-903",
+      "name_en": "Eifyr and Co. 'Gunslinger' Surgical Strike SS-903",
+      "type_id": 13244,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 10875,
+      "isk_cost": 10875000,
+      "product_quantity": 1,
+      "dump_lp": 1761750,
+      "dump_isk": 748552750,
+      "dump": {
+        "product_price": 16140000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 4700100,
+        "ratio": 432.19
+      }
+    },
+    {
+      "offer_id": 15822,
+      "name_zh": "加达里海军重型快速导弹发射器",
+      "name_en": "Caldari Navy Rapid Heavy Missile Launcher",
+      "type_id": 33447,
+      "is_blueprint": true,
+      "quantity": 5,
+      "lp_cost": 75000,
+      "isk_cost": 31500000,
+      "product_quantity": 5,
+      "dump_lp": 135000,
+      "dump_isk": 58145745.59999999,
+      "dump": {
+        "product_price": 54730000,
+        "material_cost": 200269058,
+        "material_cost_best": 197800058,
+        "profit": 32303192,
+        "ratio": 430.71
+      }
+    },
+    {
+      "offer_id": 3611,
+      "name_zh": "加达里海军鞭挞巡航导弹",
+      "name_en": "Caldari Navy Scourge Cruise Missile",
+      "type_id": 27395,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 4200,
+      "isk_cost": 4200000,
+      "product_quantity": 5000,
+      "dump_lp": 29488.2,
+      "dump_isk": 12660618.25,
+      "dump": {
+        "product_price": 1450,
+        "material_cost": 993000,
+        "material_cost_best": 993000,
+        "profit": 1803250,
+        "ratio": 429.35
+      }
+    },
+    {
+      "offer_id": 4242,
+      "name_zh": "天赋植体 随从 电容系统操作 EO-603",
+      "name_en": "Inherent Implants 'Squire' Capacitor Systems Operation EO-603",
+      "type_id": 13260,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 10875,
+      "isk_cost": 10875000,
+      "product_quantity": 1,
+      "dump_lp": 217500,
+      "dump_isk": 93230000,
+      "dump": {
+        "product_price": 16100000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 4661500,
+        "ratio": 428.64
+      }
+    },
+    {
+      "offer_id": 3573,
+      "name_zh": "加达里海军星爆重型导弹",
+      "name_en": "Caldari Navy Nova Heavy Missile",
+      "type_id": 27453,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 58660.799999999996,
+      "dump_isk": 24733940.812,
+      "dump": {
+        "product_price": 946.1,
+        "material_cost": 284950,
+        "material_cost_best": 284950,
+        "profit": 1279982.5,
+        "ratio": 426.66
+      }
+    },
+    {
+      "offer_id": 3565,
+      "name_zh": "加达里海军鞭挞轻型导弹",
+      "name_en": "Caldari Navy Scourge Light Missile",
+      "type_id": 27361,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 2400,
+      "isk_cost": 2400000,
+      "product_quantity": 5000,
+      "dump_lp": 386106.24,
+      "dump_isk": 162801403.281,
+      "dump": {
+        "product_price": 722.5,
+        "material_cost": 67450,
+        "material_cost_best": 67450,
+        "profit": 1018612.5,
+        "ratio": 424.42
+      }
+    },
+    {
+      "offer_id": 4183,
+      "name_zh": "载诺 狙击手 导弹动力 MP-703",
+      "name_en": "Zainou 'Deadeye' Missile Projection MP-703",
+      "type_id": 13248,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 10875,
+      "isk_cost": 10875000,
+      "product_quantity": 1,
+      "dump_lp": 217500,
+      "dump_isk": 91493000,
+      "dump": {
+        "product_price": 16010000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 4574650,
+        "ratio": 420.66
+      }
+    },
+    {
+      "offer_id": 3590,
+      "name_zh": "加达里海军星爆轻型导弹",
+      "name_en": "Caldari Navy Nova Light Missile",
+      "type_id": 27381,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 2400,
+      "isk_cost": 2400000,
+      "product_quantity": 5000,
+      "dump_lp": 162416.63999999998,
+      "dump_isk": 68154082.56000002,
+      "dump": {
+        "product_price": 720,
+        "material_cost": 66900,
+        "material_cost_best": 66900,
+        "profit": 1007100,
+        "ratio": 419.62
+      }
+    },
+    {
+      "offer_id": 3597,
+      "name_zh": "加达里海军鞭挞重型攻击导弹",
+      "name_en": "Caldari Navy Scourge Heavy Assault Missile",
+      "type_id": 27413,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 3000,
+      "isk_cost": 3000000,
+      "product_quantity": 5000,
+      "dump_lp": 830831.4,
+      "dump_isk": 347519260.9874999,
+      "dump": {
+        "product_price": 946.9,
+        "material_cost": 312450,
+        "material_cost_best": 312450,
+        "profit": 1256342.5,
+        "ratio": 418.78
+      }
+    },
+    {
+      "offer_id": 4122,
+      "name_zh": "埃菲尔公司 游侠 规避机动 EM-703",
+      "name_en": "Eifyr and Co. 'Rogue' Evasive Maneuvering EM-703",
+      "type_id": 13240,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 10875,
+      "isk_cost": 10875000,
+      "product_quantity": 1,
+      "dump_lp": 413250,
+      "dump_isk": 171472450,
+      "dump": {
+        "product_price": 15980000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 4545700,
+        "ratio": 418.0
+      }
+    },
+    {
+      "offer_id": 3430,
+      "name_zh": "神经增效体—基础级",
+      "name_en": "Neural Boost - Basic",
+      "type_id": 9942,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 5250,
+      "isk_cost": 5250000,
+      "product_quantity": 1,
+      "dump_lp": 173250,
+      "dump_isk": 70155810,
+      "dump": {
+        "product_price": 7695000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 2175675,
+        "ratio": 414.41
+      }
+    },
+    {
+      "offer_id": 3570,
+      "name_zh": "加达里海军炼狱火箭",
+      "name_en": "Caldari Navy Inferno Rocket",
+      "type_id": 27315,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 1850,
+      "isk_cost": 1850000,
+      "product_quantity": 5000,
+      "dump_lp": 38107.78,
+      "dump_isk": 15647826.922999995,
+      "dump": {
+        "product_price": 550.3,
+        "material_cost": 45550,
+        "material_cost_best": 45550,
+        "profit": 759647.5,
+        "ratio": 410.62
+      }
+    },
+    {
+      "offer_id": 3415,
+      "name_zh": "脑控次处理器—强化级",
+      "name_en": "Cybernetic Subprocessor - Improved",
+      "type_id": 10222,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 65000,
+      "isk_cost": 65000000,
+      "product_quantity": 1,
+      "dump_lp": 780000,
+      "dump_isk": 317996300,
+      "dump": {
+        "product_price": 94850000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 26530250,
+        "ratio": 408.16
+      }
+    },
+    {
+      "offer_id": 3594,
+      "name_zh": "加达里海军雷神轻型导弹",
+      "name_en": "Caldari Navy Mjolnir Light Missile",
+      "type_id": 27387,
+      "is_blueprint": false,
+      "quantity": 5000,
+      "lp_cost": 2400,
+      "isk_cost": 2400000,
+      "product_quantity": 5000,
+      "dump_lp": 115764,
+      "dump_isk": 47032036.15699999,
+      "dump": {
+        "product_price": 717.2,
+        "material_cost": 84650,
+        "material_cost_best": 84650,
+        "profit": 975840.0,
+        "ratio": 406.6
+      }
+    },
+    {
+      "offer_id": 4270,
+      "name_zh": "载诺 吉普赛 CPU管理学 EE-601",
+      "name_en": "Zainou 'Gypsy' CPU Management EE-601",
+      "type_id": 27143,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 375,
+      "isk_cost": 375000,
+      "product_quantity": 1,
+      "dump_lp": 93375,
+      "dump_isk": 37826303.5,
+      "dump": {
+        "product_price": 546400,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 152276,
+        "ratio": 406.07
+      }
+    },
+    {
+      "offer_id": 4329,
+      "name_zh": "轻型导弹专业研究",
+      "name_en": "Light Missile Specialization",
+      "type_id": 20210,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 1000,
+      "isk_cost": 0,
+      "product_quantity": 1,
+      "dump_lp": 1000,
+      "dump_isk": 403370,
+      "dump": {
+        "product_price": 418000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 403370,
+        "ratio": 403.37
+      }
+    },
+    {
+      "offer_id": 4102,
+      "name_zh": "安全关系学",
+      "name_en": "Security Connections",
+      "type_id": 3895,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 15000,
+      "isk_cost": 10000000,
+      "product_quantity": 1,
+      "dump_lp": 240000,
+      "dump_isk": 96275050,
+      "dump": {
+        "product_price": 16620000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 6038300,
+        "ratio": 402.55
+      }
+    },
+    {
+      "offer_id": 4185,
+      "name_zh": "载诺 狙击手 目标导航预测 TN-903",
+      "name_en": "Zainou 'Deadeye' Target Navigation Prediction TN-903",
+      "type_id": 13250,
+      "is_blueprint": false,
+      "quantity": 1,
+      "lp_cost": 10875,
+      "isk_cost": 10875000,
+      "product_quantity": 1,
+      "dump_lp": 76125,
+      "dump_isk": 30468900,
+      "dump": {
+        "product_price": 15780000,
+        "material_cost": 0,
+        "material_cost_best": 0,
+        "profit": 4352700,
+        "ratio": 400.25
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "template": "0adb4320",
+    "engine": "current",
+    "total": 35.893347400000174,
+    "stages": {
+      "io": 6.9597373999999945,
+      "d3": 1.1781508000000032,
+      "vue": 0.7742415999999593,
+      "unocss": 1.2491375999999945,
+      "parse": 0.9549358000001575,
+      "chartD3": 0,
+      "chartResvg": 0,
+      "satori": 14.996260600000051,
+      "finalResvg": 9.780883600000015
+    }
+  },
+  {
+    "template": "0adb4320",
+    "engine": "takumi",
+    "total": 11.620966599999974,
+    "stages": {
+      "prepare": 3.541025199999967,
+      "render": 8.079941400000006
+    }
+  },
+  {
+    "template": "ojita-depth",
+    "engine": "current",
+    "total": 2158.1036553999998,
+    "stages": {
+      "io": 5.398116400000072,
+      "d3": 4.201698999999462,
+      "chartResvg": 2148.5038400000003
+    }
+  },
+  {
+    "template": "ojita-depth",
+    "engine": "takumi",
+    "total": 28.35037920000068,
+    "stages": {
+      "prepare": 4.505831600000238,
+      "render": 23.844547600000443
+    }
+  },
+  {
+    "template": "lp-histogram",
+    "engine": "current",
+    "total": 1460.8610562000017,
+    "stages": {
+      "io": 5.001497000001109,
+      "d3": 5.40937000000049,
+      "chartResvg": 1450.4501892
+    }
+  },
+  {
+    "template": "lp-histogram",
+    "engine": "takumi",
+    "total": 23.883185799999772,
+    "stages": {
+      "prepare": 7.081653999999981,
+      "render": 16.801531799999793
+    }
+  },
+  {
+    "template": "lp-histogram-panel",
+    "engine": "current",
+    "total": 1501.8488553999982,
+    "stages": {
+      "io": 10.68286519999965,
+      "d3": 0,
+      "vue": 1.179860800001188,
+      "unocss": 0.9641891999985092,
+      "parse": 3.2492716000007933,
+      "chartD3": 8.028554399999848,
+      "chartResvg": 1407.7739424,
+      "satori": 14.215595599997323,
+      "finalResvg": 55.75457620000088
+    }
+  },
+  {
+    "template": "lp-histogram-panel",
+    "engine": "takumi",
+    "total": 17.89510799999989,
+    "stages": {
+      "prepare": 7.082436400000006,
+      "render": 10.812671599999884
+    }
+  },
+  {
+    "template": "dump-table",
+    "engine": "current",
+    "total": 421.403796799999,
+    "stages": {
+      "io": 6.54726300000475,
+      "d3": 0,
+      "vue": 4.172128999997222,
+      "unocss": 2.4024513999989723,
+      "parse": 10.8044825999983,
+      "chartD3": 0,
+      "chartResvg": 0,
+      "satori": 222.12985679999838,
+      "finalResvg": 175.34761400000133
+    }
+  },
+  {
+    "template": "dump-table",
+    "engine": "takumi",
+    "total": 125.10240560000094,
+    "stages": {
+      "prepare": 15.268332999999984,
+      "render": 109.83407260000095
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "platform": "darwin",
+  "generatedAt": "2026-12-07T14:05:09.241Z",
+  "templates": {
+    "0adb4320": {
+      "width": 120,
+      "height": 162,
+      "bytes": 9409,
+      "renderMs": 618
+    },
+    "ojita-depth": {
+      "width": 1120,
+      "height": 1020,
+      "bytes": 157479,
+      "renderMs": 2222
+    },
+    "lp-histogram": {
+      "width": 1280,
+      "height": 476,
+      "bytes": 137004,
+      "renderMs": 1564
+    },
+    "lp-histogram-panel": {
+      "width": 672,
+      "height": 323,
+      "bytes": 87934,
+      "renderMs": 1625
+    },
+    "dump-table": {
+      "width": 1360,
+      "height": 1218,
+      "bytes": 234390,
+      "renderMs": 667
+    }
+  }
+}

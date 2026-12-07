@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "vue",
+  "width": 672,
+  "height": 0,
+  "format": "png",
+  "dpr": 2,
+  "name": "砸单区间面板（引用图表模板）",
+  "template": "template.vue"
+}

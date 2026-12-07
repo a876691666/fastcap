@@ -1,0 +1,47 @@
+{
+  "title": "123",
+  "groups": [
+    {
+      "name": "老板 · 我发布的",
+      "color": "#0B5CD6",
+      "list": [
+        {
+          "label": "未接受",
+          "value": "2个",
+          "color": "#0B5CD6",
+          "width": 40
+        },
+        {
+          "label": "已接受",
+          "value": "3个",
+          "color": "#C74406",
+          "width": 60
+        },
+        {
+          "label": "已完成",
+          "value": "5个 (12,000 ISK (12K))",
+          "color": "#237A3C",
+          "width": 100
+        }
+      ]
+    },
+    {
+      "name": "打手 · 我接受的",
+      "color": "#8C6D0A",
+      "list": [
+        {
+          "label": "未结算",
+          "value": "4个 (8,000 ISK (8K))",
+          "color": "#8C6D0A",
+          "width": 80
+        },
+        {
+          "label": "返工中",
+          "value": "1个",
+          "color": "#C22E3F",
+          "width": 20
+        }
+      ]
+    }
+  ]
+}
