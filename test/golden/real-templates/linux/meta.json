@@ -1,36 +1,36 @@
 {
   "platform": "linux",
-  "generatedAt": "2026-12-07T14:06:55.883Z",
+  "generatedAt": "2026-12-07T14:29:04.422Z",
   "templates": {
     "0adb4320": {
       "width": 120,
-      "height": 162,
-      "bytes": 9263,
-      "renderMs": 2920
+      "height": 169,
+      "bytes": 6887,
+      "renderMs": 2817
     },
     "ojita-depth": {
       "width": 1120,
       "height": 1020,
-      "bytes": 157479,
-      "renderMs": 4117
+      "bytes": 101112,
+      "renderMs": 221
     },
     "lp-histogram": {
       "width": 1280,
       "height": 476,
-      "bytes": 137004,
-      "renderMs": 2796
+      "bytes": 88021,
+      "renderMs": 191
     },
     "lp-histogram-panel": {
       "width": 672,
-      "height": 323,
-      "bytes": 87934,
-      "renderMs": 3122
+      "height": 340,
+      "bytes": 47016,
+      "renderMs": 319
     },
     "dump-table": {
       "width": 1360,
-      "height": 1218,
-      "bytes": 234390,
-      "renderMs": 1051
+      "height": 1216,
+      "bytes": 95054,
+      "renderMs": 313
     }
   }
 }

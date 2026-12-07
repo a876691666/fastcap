@@ -142,22 +142,24 @@ bun make-compare-images.ts
 
 输出 `out-real/compare-<id>.png` 与 `out-real/compare-all.png`（已 gitignore，按需生成）。
 
-| 模板 | 当前 p50 | Takumi p50 | 加速 | 当前尺寸 | Takumi 尺寸 | meanAbs | 判定 |
-|---|---:|---:|---:|---|---|---:|---|
-| `0adb4320`（/m 任务列表） | 40.7ms | **11.5ms** | 3.5x | 120×162 | 120×169 | 9.4 | ✅ |
-| `ojita-depth`（盘口深度图） | 2207.6ms | **28.5ms** | **77.5x** | 1120×1020 | 1120×1020 | 0.1 | ✅ |
-| `lp-histogram`（直方图） | 1485.7ms | **23.2ms** | **64.0x** | 1280×476 | 1280×476 | 0.4 | ✅ |
-| `lp-histogram-panel`（面板 + Chart） | 1260.1ms | **19.6ms** | **64.3x** | 672×323 | 672×340 | 11.0 | ✅ |
-| `dump-table`（1360 宽表） | 369.3ms | **100.5ms** | 3.7x | 1360×1218 | 1360×1216 | 5.3 | ✅ |
+| 模板 | 生产 p50（v0.3.0 Takumi） | bench 适配器 p50 | 生产尺寸 | 适配器尺寸 | meanAbs | 判定 |
+|---|---:|---:|---|---|---:|---|
+| `0adb4320`（/m 任务列表） | 17.5ms | 10.5ms | 120×169 | 120×169 | 0 | ✅ |
+| `ojita-depth`（盘口深度图） | 36.3ms | 30.2ms | 1120×1020 | 1120×1020 | 0 | ✅ |
+| `lp-histogram`（直方图） | 28.9ms | 24.3ms | 1280×476 | 1280×476 | 0 | ✅ |
+| `lp-histogram-panel`（面板 + Chart） | 53.8ms | 23.8ms | 672×340 | 672×340 | 0 | ✅ |
+| `dump-table`（1360 宽表） | 124.8ms | 122.7ms | 1360×1216 | 1360×1216 | 0 | ✅ |
 
-- **chart 模板**（ojita-depth / lp-histogram）尺寸完全一致、meanAbs 0.1/0.4，基本像素级一致。
-- **Vue 模板**宽度一致，高度差 0.2–5.3%，meanAbs 5.3–11.0；差异主要来自 Satori 与 Blink 的字体度量/行高/断行，不是内容缺失（暗像素差 ≤0.7%）。
-- 当前管线的 chart 模板 p50 到 **1.3–2.2s**：真实图表文本多（几十个 `<text>`），resvg 每个文本都要访问 CJK 字体；这比合成 chart 场景更能说明字体优化的必要性。
-- Takumi 的 20–29ms 已包含 Vue SSR / unocss / d3 生成 SVG / 渲染全过程。
+- **v0.3.0 起生产默认就是 Takumi**；上表“生产”走完整模板 API/包落盘/字体加载，“bench 适配器”只做 HTML/SVG 准备，差异是 API/IO 开销。
+- 迁移前（Satori + resvg）的历史对比见 v0.2.3 的 `RESULTS-real-templates.md` / `docs/07-performance-research.md`：chart 1.3–2.2s vs Takumi 20–30ms。
+- 生产与适配器现在**尺寸/像素完全一致**（meanAbs 0）；Vue 模板相对 Satori 的高度差 0.2–5.3% 已固化进 golden 基线。
+- chart 的生产 p50 已降到 **17–54ms**；`dump-table` 仍 ~125ms，主要是 36 行宽表的布局/渲染。生产比 bench 适配器多 6–30ms，是模板 API/包落盘/字体加载开销，可继续用内容寻址包目录优化。
 
 详细数据：[RESULTS-real-templates.md](./RESULTS-real-templates.md) / [RESULTS-real-templates.json](./RESULTS-real-templates.json)。
 
-### 性能占比拆解
+### 性能占比拆解（迁移前 Satori+resvg）
+
+> 这是 v0.2.3 迁移前的 stage 拆解；v0.3.0 生产已是 Takumi，下面的占比仅用于理解旧管线成本。
 
 ```bash
 bun profile-stages.ts
@@ -220,7 +222,7 @@ Vue 模板在 SSR 侧只做三件事：`vueTemplateToHtml`（Vue SSR）、`inlin
 4. **Satori 版本**：0.29 → 0.64.3 在 chart 场景差异不大（受 resvg 主导），在 card 场景略有波动；真正收益需要配合字体/渲染器优化。
 5. **sharp**：最终 PNG 换 sharp 可减少一部分内存增长（chart：+342 → +215MB），但图表 resvg 仍泄漏；适合作为过渡补丁，不是根治。
 6. **小图**：Takumi 仍最快，但固定开销使优势收窄——64×64 **2.2ms vs 3.0ms（1.4x）**、200×120 **2.7 vs 5.6ms（2.1x）**、480×270 **7.2 vs 18.9ms（2.6x）**；sharp 在小图反而更慢。
-7. **真实模板**：chart 模板当前 **1.26–2.21s** vs Takumi **20–29ms**（53–78x）；`dump-table` 369ms vs 100ms（3.7x）；chart 输出基本像素级一致，Vue 模板差异在字体度量/行高（meanAbs 5.3–11.0）。
+7. **真实模板**：v0.3.0 已迁移 Takumi，生产 chart **17–54ms**、`dump-table` **125ms**；迁移前 Satori+resvg 为 1.3–2.2s（历史对比见 v0.2.3）。
 
 ## 注意事项
 

@@ -1,9 +1,9 @@
 /**
- * 真实模板 benchmark + 效果测试：fastcap 当前管线 vs Takumi。
+ * 真实模板 benchmark + 效果测试：fastcap 生产管线 vs bench Takumi 适配器。
  *
  * 对 eve-mission-rust 的 5 个模板（Vue / chart / Vue+<Chart>）分别：
- * - 当前管线：Vue SSR + unocss + Satori + resvg（图表 d3 + resvg）
- * - Takumi：同一份 HTML/图表 SVG，直接渲染
+ * - 当前管线：fastcap 生产管线（v0.3.0 起 = Vue SSR + unocss + Takumi）
+ * - Takumi：bench 内部独立适配器（同一份 HTML/图表 SVG，用于对照模板 API/IO 开销）
  * 测 cold/p50/p95、内存峰值、PNG 尺寸/体积；
  * 并对两份输出做像素级效果对比（尺寸/meanAbs/差异像素/暗像素）。
  *
@@ -173,7 +173,7 @@ lines.push(`- 日期：${env.date}`);
 lines.push(`- 环境：Bun ${env.bun} · ${env.platform}/${env.arch} · ${env.cpu} · ${env.cores} 核`);
 lines.push(`- 每项：cold 1 + warm ${iterations} + soak ${soak}`);
 lines.push('- 模板：eve-mission-rust `render-templates/`（0adb4320 / ojita-depth / lp-histogram / lp-histogram-panel / dump-table）');
-lines.push('- 当前管线：Vue SSR + unocss + Satori + resvg（chart 走 d3 + resvg）；Takumi：同一 HTML/图表 SVG 直接渲染');
+lines.push('- 当前管线：fastcap 生产（v0.3.0 起 = Vue SSR + unocss + Takumi）；Takumi：bench 内部独立适配器（同一 HTML/图表 SVG，用于对照模板 API/IO 开销）');
 lines.push('');
 lines.push('## 性能');
 lines.push('');
@@ -197,7 +197,7 @@ for (const e of effects) {
 }
 lines.push('');
 lines.push('> chart 模板（ojita-depth / lp-histogram）要求尺寸一致、meanAbs≤1、差异>32≤1%；');
-lines.push('> Vue 模板允许高度差≤10%、meanAbs≤15、差异>32≤15%（Satori vs Blink 字体度量/行高差异）。');
+lines.push('> 生产与 bench 适配器同用 Takumi 后，预期尺寸/像素完全一致；阈值保留用于捕获模板 API/IO 回归。');
 lines.push('');
 if (failures.length) {
   lines.push('## 失败项');

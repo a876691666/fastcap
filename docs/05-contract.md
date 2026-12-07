@@ -77,19 +77,19 @@
 | `format` | `'png' \| 'svg'` | `png` | 输出格式 |
 | `dpr` | number | `2` | 图表槽位光栅化倍率（≤4） |
 | `template` | string | `template.html` | 模板文件路径（vue） |
-| `fonts` | FontSpec[] | `[]` | Satori 字体；缺省用 `RENDER_FONTS_DIR`/系统字体 |
+| `fonts` | FontSpec[] | `[]` | Takumi 字体；缺省用 `RENDER_FONTS_DIR` |
 | `charts` | object | `{}` | 显式槽位尺寸（可选） |
 
 > 图表脚本入口固定为 `render.js`，不再通过 manifest 配置。
 
 `FontSpec`：`{ family, path?, data?(base64), weight?(400), style?('normal'|'italic') }`，`path` 与 `data` 二选一。
-`data`（base64）字体会落盘到包内临时文件并回传给 resvg，保证 d3 SVG 内文字可渲染。
+`data`（base64）字体会被解码后传给 Takumi；图表 SVG 内文字也由 Takumi 用同一组字体渲染。
 
 ---
 
 ## 4. 模板（template.html）约定
 
-- Satori HTML 子集 + 内联 `style`；语法见 [`01-satori-html-css.md`](./01-satori-html-css.md)。
+- HTML/CSS 由 Takumi（Blink 风格布局）渲染；旧 Satori 语法见 [`01-satori-html-css.md`](./01-satori-html-css.md)（历史参考）。
 - 图表占位符：`<div data-chart="槽位名" [style="..."]></div>`。渲染时替换为对应 d3 SVG 光栅化后的 `<img>`，占位符自身的 `style`（除 width/height 外）会保留。
 - **auto-height 时**：模板根元素不要写 `height:100%`（否则会撑满画布，无法按内容收缩）。
 
@@ -109,7 +109,7 @@
 ## 6. 尺寸语义（auto-height / intrinsic）
 
 - **槽位尺寸优先级**：`manifest.charts[name]` 显式值 > 模板占位符 `style` 里的 width/height > **chart SVG 固有尺寸**（render.js 返回的 SVG 的 width/height）。
-- **总高度**：`manifest.height` 非 0 时用固定高度；为 0（auto）时用 Satori 测量内容高度后裁切。
+- **总高度**：`manifest.height` 非 0 时用固定高度；为 0（auto）时由 Takumi 按内容原生高度输出。
 - 因此客户端（如 Rust）**无需计算任何像素尺寸**：尺寸全部由 render.js 的 SVG 决定，render-service 自动测量/裁切。
 
 ---
@@ -138,7 +138,7 @@
 | `RENDER_WORKDIR` | `./.render-cache` | 代码包临时落盘目录 |
 | `RENDER_TIMEOUT_MS` | `10000` | render.js 执行超时（常驻 worker，超时终止并重建） |
 | `RENDER_MAX_BODY` | `20971520` | 请求体上限 |
-| `RENDER_FONTS_DIR` | 空 | 默认字体目录（Satori 与 resvg 共用；缺省 manifest.fonts 时启用） |
+| `RENDER_FONTS_DIR` | 空 | 默认字体目录（Takumi；缺省 manifest.fonts 时启用） |
 | `TEMPLATES_DIR` | `./templates` | 模板文件存储目录（建议 Docker 卷映射持久化） |
 
 ---
@@ -164,7 +164,7 @@
 - `PUT /api/templates/:id` body：`{ name?, files?, data? }` → `{ ok }`。
 - `POST /api/templates/:id/rename` body：`{ id }` → `{ id, ok }`。ID 为模板目录名，改 ID 即目录改名；新 ID 已存在 → `409 CONFLICT`，非法字符 → `404`（当作不存在处理）；改名后其他模板中指向它的 `<Chart id="...">` 会被自动改写。
 - `POST /api/templates/:id/render` body：`{ data?, options? }` → 图片字节（`data` 缺省用模板 `data.json`）。vue 走完整管线，chart 直接跑 render.js 出图。
-- `POST /api/templates/:id/stages` body：`{ data?, options? }` → `{ ok, stages:{ html, svg, finalSvg, autoHeight, contentBottom, width, height } }`（管线阶段调试：`html` 为送入 Satori 的 HTML；`svg` 为 Satori 原始输出；`finalSvg` 为 auto-height 截断后结果）。chart 模板的 `html` 为空，`svg` 即图表 SVG。
+- `POST /api/templates/:id/stages` body：`{ data?, options? }` → `{ ok, stages:{ html, svg, finalSvg, autoHeight, contentBottom, width, height } }`（管线阶段调试：`html` 为送入 Takumi 的 HTML；`svg`/`finalSvg` 为 Takumi 输出；auto-height 由 Takumi 原生处理）。chart 模板的 `html` 为空，`svg` 即图表 SVG。
 - 错误：模板不存在 → `404 NOT_FOUND`；manifest 非法 → `422 INVALID_PACKAGE`；渲染失败（含引用的图表模板不存在/非 chart）→ `422 RENDER_FAILED`。
 
 ## 11. Vue 模板契约
@@ -176,4 +176,4 @@
 - **引用了图表模板（推荐）**：内置全局组件 `<Chart id="图表模板ID" :data="..." :width="..." :height="..." />`。Vue SSR 阶段输出占位 `data-chart-ref`；管线加载该 chart 模板、以其 `render.js`（传入 `:data`）出 SVG → 光栅化为 `<img>` 注入。`:width/:height` 缺省时用 chart 模板 `manifest` / SVG 固有尺寸。
 - 旧版 d3 槽位（可选，兼容）：`<div data-chart="槽位名"></div>`，由本模板 `render.js` 产出同名 SVG 替换为位图。
 - 尺寸：`manifest.height=0` 自动高度；槽位尺寸取 chart SVG 固有尺寸。
-- 服务端流程：`template.vue + data → Vue SSR（含 <Chart> 占位）→ HTML → unocss 内联 → 解析 <Chart> 组件（加载 chart 模板出图）→ Satori → resvg → PNG`。
+- 服务端流程：`template.vue + data → Vue SSR（含 <Chart> 占位）→ HTML → unocss 内联 → 解析 <Chart> 组件（加载 chart 模板出 SVG）→ Takumi → PNG/SVG`。

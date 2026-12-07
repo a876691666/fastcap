@@ -1,6 +1,7 @@
 /**
- * 性能占比拆解：对 5 个真实模板，分别测当前管线 / Takumi 的 stage 耗时。
- * 输出 bench/RESULTS-stages.md，便于看“时间花在哪”。
+ * 迁移前（v0.2.3）性能占比拆解：Satori+resvg 当前管线 / Takumi 适配器。
+ * v0.3.0 生产已切 Takumi；本脚本保留用于复盘旧管线成本。
+ * 输出 bench/RESULTS-stages.md。
  *
  * 说明：stage 是 warm 平均（3 次预热 + 5 次采样）；chart/最终光栅化包含 PNG 编码。
  */

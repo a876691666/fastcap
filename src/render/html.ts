@@ -195,9 +195,9 @@ function injectChartImages(root: HtmlNode, charts: Record<string, ChartInjection
       const inj = key ? charts[key] : undefined;
       if (inj) {
         const style = stripSizeDecls(el.getAttribute('style'));
-        const styleAttr = style ? ` style="${style}"` : '';
+        const merged = `${style ? style + ';' : ''}display:block;width:${inj.width}px;height:${inj.height}px`;
         el.replaceWith(
-          `<img src="${inj.dataUri}" width="${inj.width}" height="${inj.height}"${styleAttr}>`,
+          `<img src="${inj.dataUri}" width="${inj.width}" height="${inj.height}" style="${merged}">`,
         );
       } else {
         visit(el);

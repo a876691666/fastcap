@@ -1,6 +1,6 @@
 # render-service 服务化 API
 
-> `render-service`：通过 HTTP 接收「代码文件包」，用 Satori + resvg + d3 渲染并返回图片。
+> `render-service`：通过 HTTP 接收「代码文件包」，用 Vue SSR/unocss + Takumi（Rust）+ d3 渲染并返回图片。
 > 技术栈：Bun 1.3+，无浏览器、纯 CPU、毫秒级、小体积。
 
 ---
@@ -89,7 +89,7 @@ curl http://127.0.0.1:8787/health
 
 ```
 manifest.json    # 入口元数据（必填）
-template.html    # Satori HTML/CSS 布局模板（必填，路径可配）
+template.html    # HTML/CSS 布局模板（必填，路径可配）
 render.js        # d3 图表脚本（必填，路径可配）
 assets/*         # 可选：字体、图片等资源
 ```
@@ -120,7 +120,7 @@ assets/*         # 可选：字体、图片等资源
 | `format` | `'png' \| 'svg'` | `png` | 输出格式 |
 | `dpr` | number | `2` | 图表槽位光栅化倍率（≤4，用于高分屏） |
 | `template` | string | `template.html` | 模板文件路径（vue） |
-| `fonts` | FontSpec[] | `[]` | Satori 字体；缺省用系统/`RENDER_FONTS_DIR` |
+| `fonts` | FontSpec[] | `[]` | Takumi 字体；缺省用 `RENDER_FONTS_DIR` |
 | `charts` | object | `{}` | 可选：显式指定槽位像素尺寸（覆盖占位符 style） |
 | 其他键 | any | - | 透传给 `render.js` 的 `manifest` 参数 |
 
@@ -128,7 +128,7 @@ assets/*         # 可选：字体、图片等资源
 
 `FontSpec`：`{ family, path?, data?(base64), weight?(400), style?('normal'|'italic') }`（`path` 与 `data` 二选一）。
 
-### 4.2 template.html（Satori 模板）
+### 4.2 template.html（HTML/CSS 模板）
 
 - 内联 `style` 写布局，语法见 [`01-satori-html-css.md`](./01-satori-html-css.md)。
 - 图表占位符：`<div data-chart="槽位名" style="width:600px;height:300px"></div>`，渲染时替换为 d3 图表位图。
@@ -160,9 +160,9 @@ export default async function render({ data, manifest }) {
 POST /render
   → 校验 + 代码包落盘（沙箱化路径，禁止 ../ 越界）
   → 子进程执行 render.js（linkedom + d3，超时可杀）
-  → 每个图表槽位：d3 SVG → resvg 光栅化为 PNG(dpr 倍) → data URI
-  → 模板占位符替换为 <img>，HTML → Satori 元素 → Satori 排版为 SVG
-  → format=svg 直接返回 SVG；format=png 由 resvg 光栅化返回 PNG
+  → 每个图表槽位：d3 SVG → 按槽位尺寸缩放 → SVG data URI
+  → 模板占位符替换为 <img>，HTML 交给 Takumi（Rust）排版
+  → format=svg 直接返回 Takumi SVG；format=png 返回 Takumi PNG
   → 清理临时目录
 ```
 

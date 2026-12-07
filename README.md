@@ -2,10 +2,10 @@
 
 ![CI](https://github.com/a876691666/fastcap/actions/workflows/ci.yml/badge.svg)
 
-**Satori + resvg + d3 图片渲染服务**（Bun）。模板用 **Vue 模板 + unocss className** 编写，服务端渲染成 HTML → Satori → SVG → resvg → PNG。含**所见即所得模板管理界面**（列表 / 编辑器实时预览 / 文件存储），调用端用「模板 ID + data」API 渲染图片。
+**Takumi（Rust）+ d3 图片渲染服务**（Bun）。模板用 **Vue 模板 + unocss className** 编写，服务端渲染成 HTML → **Takumi（Rust native）** → PNG/SVG。含**所见即所得模板管理界面**（列表 / 编辑器实时预览 / 文件存储），调用端用「模板 ID + data」API 渲染图片。
 
 - **无浏览器、纯 CPU、毫秒级、小体积**（Bun + 少量 npm 包，无 Chromium）
-- 运行栈：Bun 1.3+ / Vue 3 SSR / UnoCSS / Satori 0.29（HTML/CSS → SVG）/ resvg-js 2.6（SVG → PNG）/ d3 7.9（图表）
+- 运行栈：Bun 1.3+ / Vue 3 SSR / UnoCSS / **Takumi 2.x（Rust native，HTML/CSS → PNG/SVG）** / d3 7.9（图表）
 
 ## 快速开始
 
@@ -81,17 +81,19 @@ render-service/
 │   ├── editor.html              # 独立模板编辑器（/playground，单文件）
 │   ├── templates.ts             # 模板文件存储 + CRUD + 按 ID 渲染
 │   ├── render/
-│   │   ├── pipeline.ts          # 主渲染管线（Vue SSR → unocss → Satori → resvg）
+│   │   ├── pipeline.ts          # 主渲染管线（Vue SSR → unocss → Takumi）
+│   │   ├── takumi.ts            # Takumi 适配（HTML → PNG/SVG、SVG 注入）
+│   │   ├── svg-size.ts          # 纯字符串 SVG 尺寸/xmlns 工具（不加载 resvg）
 │   │   ├── vue.ts               # Vue SSR：模板 + data → HTML
 │   │   ├── unocss.ts            # unocss className → 内联 style（低优先级合并）
-│   │   ├── html.ts / manifest.ts / fonts.ts / resvg.ts / execute.ts / pkg.ts / types.ts
+│   │   ├── html.ts / manifest.ts / fonts.ts / resvg.ts（仅测试/旧接口）/ execute.ts / pkg.ts / types.ts
 │   └── worker/run-render.ts     # 子进程执行 render.js（linkedom + d3）
 ├── frontend/                    # 管理前端（Vue3+Vite）→ dist 由服务托管
 ├── templates/                   # 模板文件存储（TEMPLATES_DIR，可卷映射）
 ├── examples/                    # bar-chart / line-chart / vl 示例
 ├── samples/                     # 可直接 POST 的样板模板包（{files,data}）
 ├── docs/                        # 知识文档
-└── test/                        # smoke/html/unocss/integration/http/contract/vue/templates
+└── test/                        # smoke/html/unocss/integration/http/contract/vue/templates/real-templates/golden
 ```
 
 ## API 一览
@@ -157,7 +159,7 @@ curl -X POST http://127.0.0.1:8787/api/templates/<id>/render \
 
 | 文档 | 内容 |
 |---|---|
-| [01-satori-html-css](docs/01-satori-html-css.md) | Satori HTML/CSS 语法规范 |
+| [01-satori-html-css](docs/01-satori-html-css.md) | Satori HTML/CSS 语法（旧管线参考） |
 | [02-d3js-reference](docs/02-d3js-reference.md) | d3 精选权威参考 |
 | [03-observable-top-100-charts](docs/03-observable-top-100-charts.md) | ObservableHQ 最热 100 图表 |
 | [04-service-api](docs/04-service-api.md) | 服务化 API（含模板 API） |
@@ -169,7 +171,8 @@ curl -X POST http://127.0.0.1:8787/api/templates/<id>/render \
 
 ## 已知限制
 
-- Satori 是 Flexbox 子集，非完整 CSS（见文档 01）。
-- 图表槽位以位图 PNG 内嵌；Satori 原生支持内联 `<svg>`，纯矢量注入留作增强。
+- Takumi 是 Blink 风格布局（flex/grid/block/table），已不再是 Satori 的 Flexbox 子集；仍不是完整浏览器 CSS。
+- 图表槽位以 **SVG data URI** 内嵌（vector），不再光栅化成 PNG。
+- Takumi 原生 panic 会 abort 进程；生产建议放子进程/Worker 隔离（当前仍是主进程调用）。
 - 脚本隔离为进程级（超时/崩溃隔离），未做网络与文件系统级沙箱。
 - unocss 仅支持静态工具类（变体 `hover:`/`md:` 不生效，SSR 无交互）。

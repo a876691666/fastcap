@@ -1,24 +1,24 @@
 /**
  * chart 模板渲染：纯图表模板（manifest.json + render.js，无 Vue）。
  *
- * 流程与主管线一致的最后一步：render.js 在子进程产出 SVG → resvg 光栅化为 PNG。
- * 既用于 chart 模板「单独渲染」（输出图片），也用于 vue 模板中 <Chart> 组件的嵌入注入。
+ * render.js 在 Worker 中产出 SVG → 以 SVG 形式注入到 Takumi；
+ * 单独渲染时由 Takumi 输出 PNG（按 manifest.dpr 放大）。
  */
 import { join } from 'node:path';
 import { runChartScript } from './execute';
-import { defaultFontPaths } from './fonts';
+import { loadFonts } from './fonts';
 import { loadPackage } from './pkg';
 import { RENDER_SCRIPT } from './manifest';
-import { ensureSvgXmlns, svgIntrinsicSize, svgToPng } from './resvg';
+import { ensureSvgXmlns, svgIntrinsicSize } from './svg-size';
+import { renderSvgToPng, resizeSvgRoot, svgDataUri } from './takumi';
 import type { RenderEnv } from './pipeline';
-import type { Manifest } from './types';
 
 export interface ChartImage {
-  /** 供 Satori <img> 内嵌的 PNG data URI */
+  /** 供 Takumi <img> 内嵌的 SVG data URI */
   dataUri: string;
   /** 图表原始 SVG 字符串 */
   svg: string;
-  /** 输出尺寸（px） */
+  /** 输出尺寸（px，逻辑尺寸） */
   width: number;
   height: number;
   /** 单独渲染时的字节产物（按 manifest.format：png/svg） */
@@ -35,21 +35,6 @@ function pickSvg(charts: Record<string, string>): string {
   throw new Error(
     `chart 模板的 render.js 返回了多个图表（${Object.keys(charts).join('、')}），请用 main 指定主图`,
   );
-}
-
-/** 收集 resvg 渲染图表内文字所需字体文件路径（manifest.fonts + 默认字体） */
-async function resolveFontFiles(manifest: Manifest, pkgRoot: string): Promise<string[]> {
-  const out: string[] = [];
-  for (const f of manifest.fonts ?? []) {
-    if (f.path) out.push(join(pkgRoot, f.path));
-    else if (f.data) {
-      const p = join(pkgRoot, `__font_${out.length}.ttf`);
-      await Bun.write(p, Buffer.from(f.data, 'base64'));
-      out.push(p);
-    }
-  }
-  out.push(...(await defaultFontPaths()));
-  return out;
 }
 
 /**
@@ -89,13 +74,17 @@ export async function renderChartImage(
       width = intrinsic.width;
       height = intrinsic.height;
     }
-    const dpr = manifest.dpr ?? 2;
-    const fontFiles = await resolveFontFiles(manifest, pkg.root);
-    const png = svgToPng(svg, { width: Math.round(width * dpr), fontFiles });
-    const dataUri = `data:image/png;base64,${png.toString('base64')}`;
+
+    const logicalSvg = resizeSvgRoot(svg, width, height);
+    const dataUri = svgDataUri(logicalSvg);
+
     if (manifest.format === 'svg') {
-      return { dataUri, svg, width, height, buffer: Buffer.from(svg), contentType: 'image/svg+xml; charset=utf-8' };
+      return { dataUri, svg, width, height, buffer: Buffer.from(logicalSvg), contentType: 'image/svg+xml; charset=utf-8' };
     }
+
+    const dpr = manifest.dpr ?? 2;
+    const fonts = await loadFonts(manifest, pkg.root);
+    const png = await renderSvgToPng(svg, Math.round(width * dpr), Math.round(height * dpr), fonts);
     return { dataUri, svg, width, height, buffer: png, contentType: 'image/png' };
   } finally {
     await pkg.cleanup();

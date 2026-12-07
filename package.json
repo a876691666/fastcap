@@ -1,9 +1,9 @@
 {
   "name": "render-service",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Satori + resvg + d3 image render service (Bun). HTTP API accepts a code package (manifest + HTML/CSS template + d3 script) and returns a rendered image.",
+  "description": "Takumi (Rust) + d3 image render service (Bun). Vue SSR + UnoCSS + Takumi native rendering.",
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "start": "bun src/index.ts",
@@ -24,7 +24,6 @@
     "update-goldens": "bun scripts/update-goldens.ts"
   },
   "dependencies": {
-    "@resvg/resvg-js": "^2.6.2",
     "@unocss/core": "^66.8.0",
     "@unocss/preset-wind": "^66.8.0",
     "@vue/compiler-dom": "^3.5.41",
@@ -33,7 +32,7 @@
     "d3": "^7.9.0",
     "linkedom": "^0.18.13",
     "node-html-parser": "^9.0.1",
-    "satori": "^0.29.0",
+    "takumi-js": "2.22.1",
     "vue": "^3.5.41"
   },
   "devDependencies": {
@@ -43,6 +42,8 @@
     "@types/pixelmatch": "^5.2.6",
     "@types/pngjs": "^6.0.5",
     "pixelmatch": "^8.0.0",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "satori": "^0.29.0",
+    "@resvg/resvg-js": "^2.6.2"
   }
 }

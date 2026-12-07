@@ -1,6 +1,6 @@
 # 部署与接入指南（通用截图渲染服务）
 
-render-service 是一个**自包含的截图渲染服务**（Satori + resvg + d3，模板用 Vue + unocss），可以快速接入**任意服务**的部署：Docker sidecar 或同机独立运行，宿主服务通过 HTTP 调用渲染。
+render-service 是一个**自包含的截图渲染服务**（Takumi + d3，模板用 Vue + unocss），可以快速接入**任意服务**的部署：Docker sidecar 或同机独立运行，宿主服务通过 HTTP 调用渲染。
 
 流程一句话：**封包 → 上传 → 部署 → 宿主服务配置 URL → 调用渲染**。
 
@@ -96,6 +96,6 @@ RENDER_SERVICE_URL=http://render-service:8787   # 或 http://127.0.0.1:8787
 
 发版：
 ```bash
-git tag v0.2.3 && git push origin v0.2.3   # 触发 Release workflow
+git tag v0.3.0 && git push origin v0.3.0   # 触发 Release workflow
 ```
 

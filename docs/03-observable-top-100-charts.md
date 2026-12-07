@@ -1,7 +1,7 @@
 # ObservableHQ 最热 100 种图表（d3 图表类型速查）
 
 > 本文档是 `render-service` 的图表类型参考，供开发者与大模型挑选/实现图表时引用。
-> 用途：在服务端用 d3 生成 SVG 图表 → 再由 resvg 光栅化或 Satori 排版。
+> 用途：在服务端用 d3 生成 SVG 图表 → 再由 Takumi 渲染。
 >
 > **链接说明**：
 > - 官方 d3 gallery 的 notebook 规范地址为 `https://observablehq.com/@d3/<slug>`，完整目录见 [ObservableHQ @d3 gallery](https://observablehq.com/collection/@d3/gallery)。

@@ -1,5 +1,7 @@
 # Satori HTML/CSS 语法规范
 
+> **v0.3.0 起生产已切换为 Takumi**；本文是旧 Satori 管线的 HTML/CSS 参考，保留给回滚/历史阅读。
+
 > 本文档是 `render-service` 的模板层规范，供开发者与大模型在编写 `template.html` 时引用。
 > 权威来源：[Satori 官方文档](https://github.com/vercel/satori) 与 [支持元素/预设样式源码 presets.ts](https://github.com/vercel/satori/blob/main/src/handler/presets.ts)。
 > 本服务使用的 Satori 版本：**0.29.0**。

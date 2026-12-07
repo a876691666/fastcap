@@ -2,6 +2,8 @@
 
 > 关联：[07-performance-research.md](07-performance-research.md)、[09-font-loading.md](09-font-loading.md)、[bench/RESULTS.md](../bench/RESULTS.md)  
 > 结论先行：**当前 resvg 路径的 RSS 会随渲染次数线性增长，必须在“池化 + 回收”或“替换渲染器”之间做选择。** 本文给出可直接落地的池化方案、容量公式、配置、监控与验收标准。
+>
+> **更新（v0.3.0）**：生产已切换到 Takumi，resvg 泄漏不再影响生产；本文保留作为旧管线/回滚参考。
 
 ---
 

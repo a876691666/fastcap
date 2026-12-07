@@ -7,6 +7,8 @@
 > 基准模板：仓库 `examples/bar-chart`（1200×630，`dpr: 2`，18 个中文轴标签，1 个图表槽位）。
 >
 > 配套文档：[08 内存管理](08-memory-management.md)、[09 字体加载](09-font-loading.md)、[benchmark](../bench/README.md)。
+>
+> **更新（v0.3.0）**：生产渲染器已切换为 Takumi；本文的 `current`/Satori 数据是迁移前基线，保留用于对比。
 
 ---
 

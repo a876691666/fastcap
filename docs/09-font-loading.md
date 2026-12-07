@@ -2,6 +2,8 @@
 
 > 关联：[07-performance-research.md](07-performance-research.md)、[08-memory-management.md](08-memory-management.md)、[bench/RESULTS.md](../bench/RESULTS.md)  
 > 结论先行：字体是**必然要用的**，但“每次都把 4 个完整字体（17MB）交给 resvg”不是必然的。通过 **按需选择字体 + 按字符子集化 + 缓存**，可把图表侧 resvg 的字体构建成本从 **~240ms 降到 ~5ms**，首次子集化约 **50–100ms**，之后 0ms。
+>
+> **更新（v0.3.0）**：生产已切换到 Takumi，字体由 Takumi 进程级缓存；本文的 resvg 子集化方案保留给旧管线/回滚参考。
 
 ---
 
